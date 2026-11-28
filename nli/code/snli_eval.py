@@ -81,7 +81,7 @@ def from_file(fpath):
 
 def main(args):
     nlp = spacy.load("en_core_web_sm", disable=["parser", "tagger", "ner"])
-    ckpt = torch.load(args.model)
+    ckpt = torch.load(args.model, map_location="cpu")
     stoi = ckpt["stoi"]
 
     # ==== BUILD MODEL ====
@@ -129,6 +129,11 @@ def main(args):
         all_targets = np.concatenate(all_targets, 0)
         acc = (all_preds == all_targets).mean()
         print(f"Val acc: {acc:.3f}")
+
+        # Standard SNLI accuracy: skip examples with no gold label (target -1)
+        gold = all_targets != -1
+        gold_acc = (all_preds[gold] == all_targets[gold]).mean()
+        print(f"Val acc (gold labels only, n={gold.sum()}): {gold_acc:.4f}")
 
         # Save predictions
         fbase = os.path.splitext(os.path.basename(val.text_path))[0]

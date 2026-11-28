@@ -4845,7 +4845,7 @@ neutral,neutral,True
 neutral,contradiction,False
 entailment,entailment,True
 contradiction,contradiction,True
-neutral,contradiction,False
+neutral,neutral,True
 entailment,entailment,True
 contradiction,contradiction,True
 contradiction,contradiction,True
@@ -7858,7 +7858,7 @@ entailment,entailment,True
 neutral,contradiction,False
 contradiction,contradiction,True
 entailment,entailment,True
-contradiction,entailment,False
+contradiction,contradiction,True
 neutral,neutral,True
 neutral,neutral,True
 contradiction,neutral,False

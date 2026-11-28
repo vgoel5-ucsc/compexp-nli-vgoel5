@@ -127,3 +127,9 @@ dmypy.json
 
 # Pyre type checker
 .pyre/
+
+# macOS
+.DS_Store
+
+# SNLI dataset (download separately)
+nli/data/snli_1.0/
