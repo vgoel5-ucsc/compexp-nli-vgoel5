@@ -67,5 +67,7 @@ if QWEN_DIR is not None:
     label_weights = np.load(os.path.join(QWEN_DIR, "neuron_label_weights.npy"))
     NEURONS = np.abs(label_weights).max(axis=1).argsort()[::-1][:20].tolist()
     RESULT = "exp/qwen-top20"
+    # each worker gets a copy of the qwen activations, so use fewer to save memory
+    PARALLEL = 2
 
 print(RESULT)
