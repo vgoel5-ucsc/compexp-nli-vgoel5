@@ -4,6 +4,8 @@ Settings
 
 import os
 
+import numpy as np
+
 CUDA = False
 ALPHA = None  # Use "None" to use ReLU threshold (i.e., > 0)
 BEAM_SIZE = 10
@@ -53,5 +55,17 @@ dbase = os.path.splitext(os.path.basename(DATA))[0]
 RESULT = f"exp/{dbase}-{mbase}-sentence-{MAX_FORMULA_LENGTH}{'-shuffled' if SHUFFLE else ''}{'-debug' if DEBUG else ''}{f'-{METRIC}' if METRIC != 'iou' else ''}{f'-random-weights' if RANDOM_WEIGHTS else ''}"
 
 RESULT = "exp/bowman-all"
+
+# Task 9: use the qwen activations from aiea-open-llms 
+# set None to use the lstm
+QWEN_DIR = "../../../Open LLM Tasks/aiea-open-llms/task9/results"
+if QWEN_DIR is not None:
+    # qwen neurons are not 0 when off, so use the top 5% of each neuron
+    ALPHA = 0.05
+    MIN_ACTS = 100
+    # top 20 neurons by label weight
+    label_weights = np.load(os.path.join(QWEN_DIR, "neuron_label_weights.npy"))
+    NEURONS = np.abs(label_weights).max(axis=1).argsort()[::-1][:20].tolist()
+    RESULT = "exp/qwen-top20"
 
 print(RESULT)

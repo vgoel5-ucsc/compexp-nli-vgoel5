@@ -727,6 +727,12 @@ def main():
         dataset,
     )
 
+    # Task 9: swap in qwen's neuron values and label weights
+    if settings.QWEN_DIR is not None:
+        states = np.load(os.path.join(settings.QWEN_DIR, "acts_dev.npy")).astype(np.float32)
+        weights = np.load(os.path.join(settings.QWEN_DIR, "neuron_label_weights.npy"))
+        assert len(states) == len(toks), f"{len(states)} qwen rows but {len(toks)} pairs"
+
     print("Computing quantiles")
     acts = quantile_features(states)
 
@@ -742,6 +748,8 @@ def main():
     mbase = os.path.splitext(os.path.basename(settings.MODEL))[0]
     dbase = os.path.splitext(os.path.basename(settings.DATA))[0]
     predf = f"data/analysis/preds/{mbase}_{dbase}.csv"
+    if settings.QWEN_DIR is not None:
+        predf = os.path.join(settings.QWEN_DIR, "preds_dev.csv")
     # Add the feature activations so we can do correlation
     preds = pd.read_csv(predf)
 
